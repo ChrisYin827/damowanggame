@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>十万个大魔王 — APK打包指南</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a18;color:#e0d8ff;font-family:'Microsoft YaHei',sans-serif;font-size:14px;line-height:1.6;padding:20px}
+h1{font-size:22px;color:#cc88ff;text-align:center;margin-bottom:6px}
+.subtitle{text-align:center;color:#9988bb;margin-bottom:30px;font-size:13px}
+.methods{display:flex;flex-direction:column;gap:20px;max-width:800px;margin:0 auto}
+.method{background:linear-gradient(135deg,#0e0030,#1a0050);border:1.5px solid #553399;border-radius:12px;padding:20px;position:relative}
+.method.recommended{border-color:#ffaa44}
+.badge{position:absolute;top:-10px;right:16px;background:#ffaa44;color:#000;font-size:11px;font-weight:bold;padding:2px 10px;border-radius:10px}
+.method-title{font-size:17px;font-weight:bold;color:#cc88ff;margin-bottom:4px}
+.method.recommended .method-title{color:#ffcc66}
+.method-desc{font-size:12px;color:#9988bb;margin-bottom:14px}
+.steps{list-style:none;display:flex;flex-direction:column;gap:10px}
+.step{display:flex;gap:12px;align-items:flex-start}
+.step-num{width:26px;height:26px;border-radius:50%;background:#441188;color:#cc88ff;font-weight:bold;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.method.recommended .step-num{background:#885500;color:#ffcc66}
+.step-content{flex:1}
+.step-title{font-weight:bold;color:#e0d8ff;margin-bottom:3px}
+.step-detail{font-size:12px;color:#998ecc}
+.link{color:#88aaff;text-decoration:none;font-weight:bold}
+.link:hover{text-decoration:underline}
+.code{background:#0a0a2a;border:1px solid #332255;border-radius:4px;padding:2px 8px;font-family:monospace;font-size:12px;color:#88ffcc}
+.tip{background:#1a1a00;border:1px solid #553300;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:12px;color:#ccaa44}
+.tip::before{content:"💡 "}
+.warn{background:#1a0000;border:1px solid #551100;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:12px;color:#cc6644}
+.warn::before{content:"⚠️ "}
+.divider{text-align:center;color:#332255;margin:10px 0;font-size:12px}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;margin-left:8px}
+.tag.free{background:#002200;color:#44cc44;border:1px solid #226622}
+.tag.easy{background:#000022;color:#4488ff;border:1px solid #224488}
+.tag.fast{background:#200000;color:#ff6644;border:1px solid #663322}
+.result-box{background:#001a00;border:1px solid #226622;border-radius:8px;padding:12px;margin-top:14px;text-align:center}
+.result-box .big{font-size:28px}
+.result-box .txt{color:#44cc44;font-weight:bold;font-size:14px;margin-top:4px}
+.result-box .sub{color:#669966;font-size:11px;margin-top:2px}
+footer{text-align:center;color:#443355;font-size:11px;margin-top:30px;padding-top:20px;border-top:1px solid #221133}
+</style>
+</head>
+<body>
+
+<h1>⚡ 十万个大魔王</h1>
+<div class="subtitle">APK 打包指南 — 3种方式，总有一种适合你</div>
+
+<div class="methods">
+
+  <!-- 方法一：GitHub Actions -->
+  <div class="method recommended">
+    <div class="badge">⭐ 推荐</div>
+    <div class="method-title">方法一：GitHub Actions 自动构建
+      <span class="tag free">免费</span>
+      <span class="tag easy">无需安装</span>
+    </div>
+    <div class="method-desc">利用 GitHub 免费的云端 CI/CD，自动下载 SDK 编译 APK，全程约5分钟</div>
+    <ol class="steps">
+      <li class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">注册/登录 GitHub</div>
+          <div class="step-detail">访问 <a class="link" href="https://github.com" target="_blank">github.com</a>，免费注册账号（已有跳过）</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">新建仓库</div>
+          <div class="step-detail">点击右上角 + → New repository → 命名 <span class="code">dawang-game</span> → 选 Private → Create</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">上传所有文件</div>
+          <div class="step-detail">
+            点击 "uploading an existing file" → 把 <span class="code">apk-build/</span> 目录里的所有文件拖进去上传<br>
+            <strong>注意：</strong>要保持目录结构（.github/workflows/build-apk.yml 这个路径要完整）
+          </div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">触发构建</div>
+          <div class="step-detail">进入仓库 → <strong>Actions</strong> 标签 → 左侧选 "Build APK" → 右侧点 <strong>Run workflow</strong></div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <div class="step-title">下载 APK</div>
+          <div class="step-detail">等待约5分钟（绿色✓后）→ 点击构建记录 → 底部 Artifacts → 下载 <span class="code">dawang-game-apk</span></div>
+        </div>
+      </li>
+    </ol>
+    <div class="result-box">
+      <div class="big">📦</div>
+      <div class="txt">下载 ZIP 解压即可得到 .apk 文件</div>
+      <div class="sub">发到手机 → 允许安装未知来源 → 安装即可</div>
+    </div>
+  </div>
+
+  <!-- 方法二：在线工具 Appetize / WebIntoApp -->
+  <div class="method">
+    <div class="method-title">方法二：WebIntoApp 在线打包
+      <span class="tag free">免费</span>
+      <span class="tag fast">最快</span>
+    </div>
+    <div class="method-desc">专门做 WebView APK 的在线服务，上传 HTML 文件直接出 APK</div>
+    <ol class="steps">
+      <li class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">访问 WebIntoApp</div>
+          <div class="step-detail">打开 <a class="link" href="https://www.webintoapp.com" target="_blank">webintoapp.com</a>（免费，无需注册）</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">上传 HTML 文件</div>
+          <div class="step-detail">选择"本地文件"模式 → 上传 <span class="code">game_mobile.html</span></div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">配置 App 信息</div>
+          <div class="step-detail">App名称：<span class="code">十万个大魔王</span> | 包名：<span class="code">com.dawang.idlegame</span></div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">生成并下载 APK</div>
+          <div class="step-detail">点击 Build → 等待约1-3分钟 → 下载 APK</div>
+        </div>
+      </li>
+    </ol>
+    <div class="tip">如果 webintoapp.com 打开慢，也可以试 <a class="link" href="https://gonative.io" target="_blank">gonative.io</a> 或 <a class="link" href="https://appmaker.xyz" target="_blank">appmaker.xyz</a></div>
+  </div>
+
+  <!-- 方法三：安装 Android Studio -->
+  <div class="method">
+    <div class="method-title">方法三：本地 Android Studio 编译
+      <span class="tag easy">最稳定</span>
+    </div>
+    <div class="method-desc">需要安装 Android Studio（约3GB），但编译完全本地，可持续更新</div>
+    <ol class="steps">
+      <li class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">下载 Android Studio</div>
+          <div class="step-detail"><a class="link" href="https://developer.android.com/studio" target="_blank">developer.android.com/studio</a> → 下载安装（含JDK，勾选即可）</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">打开项目</div>
+          <div class="step-detail">Open Project → 选择 <span class="code">apk-build/</span> 目录</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">构建 APK</div>
+          <div class="step-detail">Build → Build Bundle(s)/APK(s) → Build APK(s) → 等待完成</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">找到并安装</div>
+          <div class="step-detail">弹窗点 "locate" → 在 <span class="code">app/build/outputs/apk/debug/</span> 找到 APK</div>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <!-- 安装到手机 -->
+  <div class="method" style="border-color:#334466">
+    <div class="method-title" style="color:#88aaff">📲 拿到 APK 后如何安装到手机</div>
+    <ol class="steps" style="margin-top:10px">
+      <li class="step">
+        <div class="step-num" style="background:#112244;color:#88aaff">1</div>
+        <div class="step-content">
+          <div class="step-title">传输 APK 到手机</div>
+          <div class="step-detail">微信文件传输助手 / QQ / 蓝牙 / USB 连接后复制 — 任何方式都行</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num" style="background:#112244;color:#88aaff">2</div>
+        <div class="step-content">
+          <div class="step-title">允许安装未知来源</div>
+          <div class="step-detail">手机设置 → 安全 → 允许安装未知来源（或直接点 APK 时系统会提示允许）</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num" style="background:#112244;color:#88aaff">3</div>
+        <div class="step-content">
+          <div class="step-title">点击安装</div>
+          <div class="step-detail">在文件管理器找到 APK → 点击安装 → 完成后桌面出现"十万个大魔王"图标</div>
+        </div>
+      </li>
+    </ol>
+    <div class="warn">iOS 不支持安装第三方 APK，iPhone 用户请使用 game_mobile.html 方案（Safari打开）</div>
+  </div>
+
+</div>
+
+<footer>
+  十万个大魔王 v1.0 · apk-build/ 目录包含完整的 Android 项目源码<br>
+  APK 包名：com.dawang.idlegame · targetSdk: 34 · minSdk: 21 (Android 5.0+)
+</footer>
+
+</body>
+</html>
